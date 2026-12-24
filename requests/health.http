@@ -1,0 +1,7 @@
+### Laravel・MySQL・Redisの接続状態
+# すべて正常なら200、いずれかに接続できなければ503
+GET http://localhost:8080/api/health
+Accept: application/json
+
+### nginxだけの生存確認(PHP-FPMとLaravelには到達しない)
+GET http://localhost:8080/nginx-health

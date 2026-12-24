@@ -19,17 +19,17 @@ Phaseをまたぐ判断は [architecture.md](architecture.md) の6章にある�
 
 - **目的:** 以降の実験を再現できる環境を作り、各プロセスを個別に操作できるようにする
 - **実装対象:** Docker構成一式、Laravel 13の導入、`GET /api/health`、Makefile、`scripts/setup.sh`・`reset.sh`・`verify.sh`、`requests/health.http`、README
-- **前提条件:** Docker Engine、Compose v2、ホストの `make`(2026-12-24時点で未導入)、ポート8080と8025の空き
+- **前提条件:** Docker Engine、Compose v2、ホストの `make`、ポート8080と8025の空き
 - **作業項目:**
-  - [ ] PHPイメージを作り、phpredisがPHP 8.5でビルドできることを確認する
-  - [ ] compose.yamlに7サービス、Volume、Network、Healthcheckを定義する
-  - [ ] `docs/` と `CLAUDE.md` を残したままLaravelを導入する(空でないディレクトリへの `create-project` に注意)
-  - [ ] `.env.example` と `.gitignore` を整備し、`.env` がGitに入らないことを確認する
-  - [ ] 開発用DBとテスト用DBを分け、Redisの接続とプレフィックスを決める
-  - [ ] ヘルスチェックAPIを実装する
-  - [ ] Makefileの全ターゲットとスクリプトを作る
-  - [ ] resetの対象をこのプロジェクトのリソースに限定し、確認入力を必須にする
-  - [ ] README、environment.md、learning-roadmap.md、feature-checklist.mdを作る
+  - [x] PHPイメージを作り、phpredisがPHP 8.5でビルドできることを確認する
+  - [x] compose.yamlに7サービス、Volume、Network、Healthcheckを定義する
+  - [x] `docs/` と `CLAUDE.md` を残したままLaravelを導入する(空でないディレクトリへの `create-project` に注意)
+  - [x] `.env.example` と `.gitignore` を整備し、`.env` がGitに入らないことを確認する
+  - [x] 開発用DBとテスト用DBを分け、Redisの接続とプレフィックスを決める
+  - [x] ヘルスチェックAPIを実装する
+  - [x] Makefileの全ターゲットとスクリプトを作る
+  - [x] resetの対象をこのプロジェクトのリソースに限定し、確認入力を必須にする
+  - [x] README、environment.md、learning-roadmap.md、feature-checklist.mdを作る
 - **検証方法:** 初期状態からの `make setup`、各サービスの個別停止と起動、MySQL停止時とRedis停止時のヘルスチェック応答、公開アドレスの確認、確認を拒否したresetが何も消さないこと、resetの前後で他プロジェクトのVolumeが残ること
 - **完了条件:** READMEの手順だけで環境を構築でき、Makefileの全ターゲットが動作する
 

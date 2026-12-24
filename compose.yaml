@@ -1,0 +1,127 @@
+name: laravel-lab
+
+# app / worker / scheduler の共通部分。違いは command と healthcheck だけ。
+x-php: &php
+  image: laravel-lab-php:local
+  volumes:
+    - .:/var/www/html
+  networks: [lab]
+
+services:
+  nginx:
+    image: nginx:stable
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./public:/var/www/html/public:ro
+    networks: [lab]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1/nginx-health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 20s
+      start_interval: 1s
+
+  app:
+    <<: *php
+    build:
+      context: ./docker/php
+      args:
+        UID: ${APP_UID:-1000}
+        GID: ${APP_GID:-1000}
+    command: ["php-fpm"]
+    healthcheck:
+      # HTTPではなくFastCGIでPHP-FPMへ直接pingする。Laravelは起動しない。
+      test: ["CMD-SHELL", "SCRIPT_NAME=/fpm-ping SCRIPT_FILENAME=/fpm-ping REQUEST_METHOD=GET cgi-fcgi -bind -connect 127.0.0.1:9000 | grep -q pong"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 20s
+      start_interval: 1s
+
+  worker:
+    <<: *php
+    command: ["php", "artisan", "queue:work", "redis", "--tries=3", "--timeout=60", "-v"]
+    # queue:work は接続断などで自ら終了することがあるため、再起動はDockerに任せる。
+    restart: unless-stopped
+    stop_grace_period: 70s
+    healthcheck:
+      # プロセスの存在だけを見る。Jobを処理できることまでは保証しない。
+      test: ["CMD-SHELL", "pgrep -f 'artisan queue:work' > /dev/null"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 20s
+      start_interval: 1s
+
+  scheduler:
+    <<: *php
+    command: ["php", "artisan", "schedule:work"]
+    restart: unless-stopped
+    healthcheck:
+      # プロセスの存在だけを見る。
+      test: ["CMD-SHELL", "pgrep -f 'artisan schedule:work' > /dev/null"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 20s
+      start_interval: 1s
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?.env がありません。make setup を実行してください}
+      MYSQL_DATABASE: laravel_lab
+      MYSQL_USER: lab
+      MYSQL_PASSWORD: ${DB_PASSWORD:?.env がありません。make setup を実行してください}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./docker/mysql/01-test-database.sh:/docker-entrypoint-initdb.d/01-test-database.sh:ro
+    networks: [lab]
+    healthcheck:
+      # 初期化中の一時サーバーはTCPで待ち受けないため、127.0.0.1への接続で初期化の完了も判定できる。
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h127.0.0.1 -u$$MYSQL_USER -e 'SELECT 1' laravel_lab_test"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 90s
+      start_interval: 1s
+
+  redis:
+    image: redis:8
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    networks: [lab]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 20s
+      start_interval: 1s
+
+  mailpit:
+    image: axllent/mailpit:v1.35
+    environment:
+      MP_DISABLE_VERSION_CHECK: "true"
+    ports:
+      # 画面だけを公開する。SMTP(1025)はコンテナ間でのみ使う。
+      - "127.0.0.1:8025:8025"
+    networks: [lab]
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 20s
+      start_interval: 1s
+
+volumes:
+  mysql-data:
+  redis-data:
+
+networks:
+  lab:

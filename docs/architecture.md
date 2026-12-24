@@ -1,9 +1,9 @@
 # アーキテクチャ
 
-> **状態: 設計案。** まだ何も実装していない。
-> 構成・設計判断は予定であり、動作は未検証。各Phaseで実装した内容に合わせて更新する。
+> **状態:** コンテナ構成とRedis・DBの分離はPhase 0で実装・検証した。
+> 「予定」と書いた章は未実装の設計案。各Phaseで実装に合わせて更新する。
 
-## 1. コンテナ構成(予定)
+## 1. コンテナ構成
 
 ```mermaid
 flowchart LR
@@ -22,13 +22,16 @@ flowchart LR
 ```
 
 - app / worker / scheduler は同じPHPイメージとソースコードを使い、実行コマンドだけを変える
-- 各コンテナを単独で起動・停止できるよう、`depends_on` を必要最小限にする
+- 各コンテナを単独で起動・停止できるよう、`depends_on` は使わない
 - MySQLとRedisはホストへ公開せず、`docker compose exec` で操作する
-- ポート8080と8025は、2026-12-24時点でこのホストの待ち受けになかった。13306は別プロジェクトが使用中
+- 詳細は [environment.md](environment.md) にある
 
 ## 2. バージョン選定
 
-2026-12-24に確認した。実際に入ったバージョンはPhase 0で記録する。
+2026-12-24に確認・導入した。
+
+導入された版: Laravel 13.49.0、PHP 8.5.14、phpredis 6.4.0、MySQL 8.4.13、Redis 8.12.2、nginx 1.30.9、Mailpit 1.35.1、Composer 2.11.4、PHPUnit 12.5.50。SanctumはPhase 4で導入する。
+PHPパッケージは `composer.lock` で固定される。イメージはタグ指定のため、再取得すると修正版に上がることがある。
 
 | 対象 | 選定 | 根拠 |
 | --- | --- | --- |
@@ -42,8 +45,6 @@ flowchart LR
 | Composer | 2系 | 公式イメージから取り込む |
 | Sanctum | 4.x | `illuminate/*` の `^13.0` に対応 |
 | PHPUnit | 12.5系 | Laravel 13スケルトンの指定が `^12.5.12` |
-
-**未確認:** phpredis 6.4.0をPHP 8.5でビルドできるか。Phase 0で確認する。
 
 必須のPHP拡張: Ctype, cURL, DOM, Fileinfo, Filter, Hash, Mbstring, OpenSSL, PCRE, PDO, Session, Tokenizer, XML。
 加えて `pdo_mysql` と `redis`、Workerのシグナル処理用に `pcntl` と `posix` を使う。
@@ -85,7 +86,7 @@ Laravel標準のディレクトリ構成に従い、独自の層は設けない�
 | 受信メール | Mailpit | コンテナの再作成 |
 | コンテナ内のインスタンス | PHPプロセスのメモリ | Phase 1とPhase 8で検証する |
 
-- Redisは用途ごとに接続(DB番号)とプレフィックスを分ける。値はPhase 0で決めて追記する
+- Redisは用途ごとに接続(DB番号)とプレフィックスを分ける。値は [environment.md](environment.md) の7章にある
 - 開発用DBとテスト用DBは、同じMySQLコンテナ内の別データベースにする
 
 ## 5. 実行経路の追跡方針

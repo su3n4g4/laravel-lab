@@ -12,7 +12,41 @@
 
 | 対象 | 自動テスト | 結合確認 |
 | --- | --- | --- |
-| Phase 0〜8 | 未検証 | 未検証 |
+| Phase 0 | 成功(3件) | 成功 |
+| Phase 1〜8 | 未検証 | 未検証 |
+
+## Phase 0(2026-12-24)
+
+### 自動テスト(Fake)
+
+`make test`: 3件成功、16アサーション。DBとRedisをモックし、ヘルスチェックの200と503、例外の詳細が応答に出ないことを確認した。
+
+### 結合確認(実際のコンテナ)
+
+`make verify`: すべて成功。うち `tests/Integration` は5件成功、12アサーション。
+
+| 対象 | 手順 | 結果 |
+| --- | --- | --- |
+| 初期構築の再現 | Gitに登録する内容だけを別ディレクトリに展開し、プロジェクト名とポートを変えて `make setup`・`make verify`・`make test` | すべて成功。確認後に削除 |
+| 個別の停止と起動 | 7サービスを1つずつ `docker compose stop`、`up -d --wait` | 停止中は残り6つが稼働。すべて復帰 |
+| 停止時の応答 | `scripts/experiments/service-stop.sh` | mysql停止とredis停止は503、app停止は502 |
+| 公開範囲 | `ss -ltn` と `make verify` | 127.0.0.1の8080と8025だけ |
+| データの永続化 | `make down`、`make up` | ユーザーのデータが残った |
+| Seederの再実行 | `make seed` を再実行 | 件数は1のまま |
+| Worker | 停止中に `Artisan::queue('inspire')` を登録し、`make worker-once`。別の1件は `make worker-start` で処理 | どちらもDONE、残り0件 |
+| Scheduler | `make scheduler-stop` / `scheduler-start` / `schedule-run` / `schedule-list` | 動作した。登録済みのタスクはまだない |
+| メール | `Mail::raw()` で送信し、MailpitのAPIで確認 | 1件受信 |
+| テストの誤接続防止 | `config:cache` の後に `php artisan test` | 例外で停止。`make test` は成功 |
+| resetの拒否 | `no` を入力、入力なし、`DB_HOST` を外部の名前に変更 | いずれも中止。Volumeは変化なし |
+| resetの実行 | `reset` を入力 | 追加データ、Failed Jobs、受信メールが消え、初期状態に戻った |
+| 他プロジェクトへの影響 | resetの前後で、別プロジェクトのVolumeとコンテナを比較 | 変化なし |
+| 秘密情報 | `.env` のAPP_KEYとパスワードを、Gitの登録内容から検索 | 該当なし |
+
+### 未検証
+
+- 定期タスクが実際に毎分実行されること(タスクはPhase 7で追加する)
+- `requests/health.http` のHTTPクライアントからの実行(同じURLをcurlでは確認した)
+- 8080または8025が使用中の場合の挙動
 
 ## 実装前の確認
 
@@ -47,10 +81,10 @@
 | Docker Engine | 28.5.2 |
 | Docker Compose | v2.40.3 |
 | Git | 2.43.0 |
-| make | **未導入** |
+| make | 4.3(当初は未導入。同日にユーザーが導入) |
 | ポート8080 / 8025 | 待ち受けなし |
 
 ### バージョンの互換性(2026-12-24)
 
 公式ドキュメントと各パッケージのcomposer.jsonで確認した。結果と出典は [architecture.md](architecture.md) の2章にある。
-イメージのビルドとインストールは未検証。
+イメージのビルドとインストールはPhase 0で確認した。

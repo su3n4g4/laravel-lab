@@ -4,20 +4,18 @@
 
 ## 次回の再開地点
 
-**Phase 0の着手前で停止している。** 停止はユーザーの指示によるもので、着手にはユーザーの指示が必要。
+**Phase 0が完了し、Phase 1の着手前。** ユーザーの指示は「Phase 0を開始」だったため、ここで区切った。
 
-指示を受けたら、次の順で始める。
-
-1. ホストに `make` があるか確認する。なければユーザーに導入を依頼する(`sudo apt install make`)
-2. [phases/phase-0.md](phases/phase-0.md) と [implementation-plan.md](implementation-plan.md) のPhase 0を読む
-3. PHP 8.5イメージでphpredisをビルドできるか確認する
+1. `make up` と `make verify` で環境が正常か確認する
+2. [phases/phase-1.md](phases/phase-1.md) と [implementation-plan.md](implementation-plan.md) のPhase 1を読む
+3. `vendor/laravel/framework`(13.49.0)で、`public/index.php` からの起動順序を調べる
 
 ## Phaseの状況
 
 | Phase | 状況 |
 | --- | --- |
 | 実装前: 要求の分割とハーネス文書 | 完了 |
-| Phase 0 開発環境・検証基盤 | 未着手 |
+| Phase 0 開発環境・検証基盤 | 完了(2026-12-24) |
 | Phase 1 Laravelの実行基盤 | 未着手 |
 | Phase 2 HTTPリクエスト処理 | 未着手 |
 | Phase 3 データ永続化・トランザクション | 未着手 |
@@ -33,13 +31,15 @@
 
 ## 未完了項目
 
-- Phase 0〜8のすべて
-- README、`requests/`、`scripts/`、学習用ドキュメント(各Phaseで作成する)
+- Phase 1〜8のすべて
+- `requests/`、`scripts/experiments/`、学習用ドキュメントの残り(各Phaseで作成する)
 
 ## 発生した問題
 
 | 日付 | 内容 | 状態 |
 | --- | --- | --- |
-| 2026-12-24 | ホストに `make` がない。Phase 0の `make` 操作に必要 | 未解決 |
+| 2026-12-24 | ホストに `make` がない。Phase 0の `make` 操作に必要 | 解決(ユーザーが導入) |
 | 2026-12-24 | phase-4.mdの「管理者みに許可」は「管理者のみに許可」の脱字と思われる。原文のまま残し、「のみ」と解釈して計画した | 解釈して続行 |
 | 2026-12-24 | phase-0.mdのサービス表に区切り行がなく、Markdownの表として表示されない。原文のまま残した | 対応不要 |
+| 2026-12-24 | `composer:2` イメージでDNSエラーになり、パッケージを取得できない | 解決。PHPイメージにComposerを取り込んだ(environment.md 12章) |
+| 2026-12-24 | app停止時、nginxが古いIPへの接続を待ち続けた | 解決。接続の待ち時間を2秒にした |
