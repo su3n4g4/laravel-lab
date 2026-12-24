@@ -11,7 +11,8 @@
         <testsuite name="Feature">
             <directory>tests/Feature</directory>
         </testsuite>
-        <!-- 実際のMySQL・Redis・Mailpitを使う。make verify から実行する -->
+        <!-- Featureはテスト用MySQLを使い、Redis・Queue・Mailは使わない。
+             Integrationは実際のMySQL・Redis・Mailpitを使う。make verify から実行する -->
         <testsuite name="Integration">
             <directory>tests/Integration</directory>
         </testsuite>

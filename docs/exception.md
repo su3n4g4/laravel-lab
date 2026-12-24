@@ -57,7 +57,7 @@ flowchart TD
 
 ## 8. 関連する設定ファイル
 
-- `bootstrap/app.php` の `withExceptions()`: `api/*` は常にJSONで返す
+- `bootstrap/app.php` の `withExceptions()`: `api/*` は常にJSONで返す。モデルが見つからない404は、内部のクラス名を出さない本文に変える
 - `.env` の `APP_DEBUG`
 
 ## 9. アプリケーション側の実装

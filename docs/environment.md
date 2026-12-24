@@ -93,6 +93,8 @@ docker compose exec redis redis-cli -n 1 --scan --pattern 'lab:cache:*'
 
 ### 開発用DBとテスト用DB
 
+`make test` のFeatureテストはテスト用MySQLを使い、Redis・Queue・Mailは使わない。同じDBを共有するため、`make test` と `make verify` を同時に実行しない。
+
 開発用は `laravel_lab`、テスト用は `laravel_lab_test`。接続先は `phpunit.xml` で切り替える。
 設定キャッシュが残っていると、Laravelは環境変数を読まず `phpunit.xml` の指定も効かない。
 そのため `make test` は先に `config:clear` を実行し、`tests/TestCase.php` でも接続先を確かめて止める **[実行]**

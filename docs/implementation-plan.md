@@ -58,10 +58,10 @@ Phaseをまたぐ判断は [architecture.md](architecture.md) の6章にある�
 - **実装対象:** 商品CRUD、productsのMigrationとFactory、Form Request、API Resource、ステータス確認用の実験ルート
 - **前提条件:** Phase 1の完了
 - **作業項目:**
-  - [ ] Phase 3の定義どおりにproductsテーブルを作る
-  - [ ] 商品CRUDを、要求に挙がった機能を使って実装する
-  - [ ] 更新系APIをlocal/testing環境に限定する
-  - [ ] 401 / 403 / 429 / 500などを実験専用ルートで発生させる
+  - [x] Phase 3の定義どおりにproductsテーブルを作る
+  - [x] 商品CRUDを、要求に挙がった機能を使って実装する
+  - [x] 更新系APIをlocal/testing環境に限定する
+  - [x] 401 / 403 / 429 / 500などを実験専用ルートで発生させる
 - **検証方法:** Feature Testと `requests/products.http` による9種類のステータスの確認
 - **完了条件:** 9種類のステータスを再現でき、業務ルートに意図的な異常処理がない
 

@@ -7,7 +7,7 @@
 | --- | --- | --- | --- |
 | 0 | 環境 | リクエストはどのプロセスを通るか | [environment.md](environment.md)、[サービス停止の実験](experiments/service-stop.md) |
 | 1 | 実行基盤 | インスタンスは誰が、いつ作るか | [request-lifecycle.md](request-lifecycle.md)、[service-provider.md](service-provider.md)、[service-container.md](service-container.md)、[facade.md](facade.md)、[configuration.md](configuration.md)、[middleware.md](middleware.md)、[exception.md](exception.md) |
-| 2 | HTTP | 検証や変換はどの段階で行われるか | Phase 2で作成 |
+| 2 | HTTP | 検証や変換はどの段階で行われるか | [routing.md](routing.md)、[リクエスト処理の順序](experiments/request-processing.md)、[HTTPステータス](experiments/http-status.md) |
 | 3 | データ | 同時に注文されても在庫が合うのはなぜか | Phase 3で作成 |
 | 4 | 認証・認可 | Cookieとトークンは何が違うか | Phase 4で作成 |
 | 5 | 状態管理 | どのデータを、いつまで、どこに置くか | Phase 5で作成 |

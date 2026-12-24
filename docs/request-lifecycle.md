@@ -98,6 +98,7 @@ ApplicationはPHPプロセスのメモリにあり、リクエストごとに作
 
 ## 12. 異常時の挙動
 
+- ルートが決まった後の流れは [routing.md](routing.md) にある
 - Middleware・ルーター・Controllerの例外は `Kernel::handle()` か `Routing/Pipeline.php` が捕まえ、応答に変える([exception.md](exception.md))
 - PHP-FPMに到達できないときは、Laravelは動かずnginxが502を返す **[実行]**
 

@@ -29,5 +29,13 @@
 | EX-01 | 例外 | 記録と応答の違い | `ExceptionController` | [exception-handling.md](experiments/exception-handling.md) | 実装済み | 検証済み | 未学習 |
 | EX-02 | 例外 | 例外クラスによる応答 | `app/Lab/Exceptions/` | [exception-handling.md](experiments/exception-handling.md) | 実装済み | 検証済み | 未学習 |
 | LOG-01 | ログ | Request IDと実行段階の記録 | `AssignRequestId`、`app/Logging/` | [middleware.md](middleware.md) | 実装済み | 検証済み | 未学習 |
+| HTTP-01 | HTTP | ルートとRoute Group | `routes/api.php` | [request-processing.md](experiments/request-processing.md) | 実装済み | 検証済み | 未学習 |
+| HTTP-02 | HTTP | Route Model Binding | `ProductController` | [request-processing.md](experiments/request-processing.md) | 実装済み | 検証済み | 未学習 |
+| HTTP-03 | HTTP | RequestとForm Requestによる検証 | `app/Http/Requests/`、`ProductController::index` | [request-processing.md](experiments/request-processing.md) | 実装済み | 検証済み | 未学習 |
+| HTTP-04 | HTTP | API ResourceとJSON応答 | `app/Http/Resources/ProductResource.php` | [request-processing.md](experiments/request-processing.md) | 実装済み | 検証済み | 未学習 |
+| HTTP-05 | HTTP | Pagination | `ProductController::index` | [request-processing.md](experiments/request-processing.md) | 実装済み | 検証済み | 未学習 |
+| HTTP-06 | HTTP | 商品CRUD | `ProductController`、`app/Models/Product.php` | [request-processing.md](experiments/request-processing.md) | 実装済み | 検証済み | 未学習 |
+| HTTP-07 | HTTP | 9種類のHTTPステータス | `StatusController`、`scripts/experiments/http-status.sh` | [http-status.md](experiments/http-status.md) | 実装済み | 検証済み | 未学習 |
+| HTTP-08 | HTTP | 回数の制限(429) | `routes/lab.php` | [http-status.md](experiments/http-status.md) | 実装済み | 検証済み | 未学習 |
 
-Phase 2以降の機能は、各Phaseの実装時に追加する。
+Phase 3以降の機能は、各Phaseの実装時に追加する。

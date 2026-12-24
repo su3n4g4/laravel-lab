@@ -1,0 +1,37 @@
+@base = http://localhost:8080/api
+
+### 一覧(新しい順、ページ分割)
+GET {{base}}/products?per_page=5&page=1
+
+### 1件取得
+GET {{base}}/products/1
+
+### 登録(201)
+POST {{base}}/products
+Content-Type: application/json
+
+{"name": "コーヒー豆", "description": "深煎り", "price": 1500}
+
+### 一部だけ更新(200)
+PATCH {{base}}/products/1
+Content-Type: application/json
+
+{"price": 1800}
+
+### 検証エラー(422)
+POST {{base}}/products
+Content-Type: application/json
+
+{"name": "", "price": -1}
+
+### 存在しない商品(404)
+GET {{base}}/products/99999
+
+### 削除(204)。商品1が消えるので注意
+DELETE {{base}}/products/1
+
+### 実験専用: 401 / 403 / 500
+GET {{base}}/lab/status/401
+
+### 実験専用: 1分間に4回以上で429
+GET {{base}}/lab/throttle

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 実際のコンテナを使った結合確認。開発用データは変更しない。
+# 実際のコンテナを使った結合確認。確認用の商品を1件作って削除する以外、開発用データは変更しない。
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
@@ -29,6 +29,10 @@ check 'localでは実験ルートがある' grep -q '"api/lab/config"' <<<"$loca
 # 一覧の取得自体に失敗した場合を合格にしないよう、業務ルートがあることも確かめる。
 check 'productionでも業務ルートはある' grep -q '"api/health"' <<<"$production_routes"
 check 'productionでは実験ルートがない' bash -c '! grep -q "api/lab" <<<"$1"' _ "$production_routes"
+check 'productionでは商品の更新系ルートがない' bash -c 'grep -q products.index <<<"$1" && ! grep -qE "products\.(store|update|destroy)" <<<"$1"' _ "$production_routes"
+
+echo '== HTTPステータス (scripts/experiments/http-status.sh)'
+./scripts/experiments/http-status.sh || fail=1
 
 echo '== 公開範囲 (docker compose ps)'
 publishers=$(docker compose ps --format '{{range .Publishers}}{{if .PublishedPort}}{{println .URL}}{{end}}{{end}}' | grep -v '^$' | sort -u)

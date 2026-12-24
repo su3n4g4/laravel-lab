@@ -7,6 +7,7 @@ use App\Http\Controllers\Lab\ExceptionController;
 use App\Http\Controllers\Lab\FacadeController;
 use App\Http\Controllers\Lab\LifetimeController;
 use App\Http\Controllers\Lab\MiddlewareController;
+use App\Http\Controllers\Lab\StatusController;
 use App\Lab\Http\Middleware\InnerMiddleware;
 use App\Lab\Http\Middleware\OuterMiddleware;
 use Illuminate\Support\Facades\Route;
@@ -22,3 +23,6 @@ Route::get('/lifetime', LifetimeController::class);
 Route::get('/facade', FacadeController::class);
 Route::get('/middleware', MiddlewareController::class)->middleware([OuterMiddleware::class, InnerMiddleware::class]);
 Route::get('/exception', ExceptionController::class);
+Route::get('/status/{status}', StatusController::class)->whereIn('status', ['401', '403', '500']);
+// 1分間に3回まで。第3引数は、他のルートと回数を共有しないためのキーの接頭辞。
+Route::get('/throttle', [StatusController::class, 'throttled'])->middleware('throttle:3,1,lab-throttle|');
