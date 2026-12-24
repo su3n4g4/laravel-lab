@@ -1,8 +1,11 @@
 <?php
 
+use App\Logging\ExecutionPhaseProcessor;
 use Monolog\Handler\NullHandler;
 use Monolog\Handler\StreamHandler;
 use Monolog\Handler\SyslogUdpHandler;
+use Monolog\Processor\MemoryUsageProcessor;
+use Monolog\Processor\ProcessIdProcessor;
 use Monolog\Processor\PsrLogMessageProcessor;
 
 return [
@@ -110,7 +113,12 @@ return [
                 'stream' => 'php://stderr',
             ],
             'formatter' => env('LOG_STDERR_FORMATTER'),
-            'processors' => [PsrLogMessageProcessor::class],
+            'processors' => [
+                PsrLogMessageProcessor::class,
+                ProcessIdProcessor::class,
+                MemoryUsageProcessor::class,
+                ExecutionPhaseProcessor::class,
+            ],
         ],
 
         'syslog' => [

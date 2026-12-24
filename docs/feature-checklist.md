@@ -14,5 +14,20 @@
 | ENV-06 | 環境 | Redisの用途別の分離 | `config/database.php` | [environment.md](environment.md) | 実装済み | 検証済み | 未学習 |
 | ENV-07 | 環境 | 対象を限定したreset | `scripts/reset.sh` | [environment.md](environment.md) | 実装済み | 検証済み | 未学習 |
 | ENV-08 | 環境 | 接続状態の確認API | `app/Http/Controllers/HealthController.php` | [service-stop.md](experiments/service-stop.md) | 実装済み | 検証済み | 未学習 |
+| BOOT-01 | 起動 | 起動処理の順序 | `scripts/experiments/boot-order.php` | [boot-order.md](experiments/boot-order.md) | 実装済み | 検証済み | 未学習 |
+| BOOT-02 | 起動 | registerとboot | `app/Lab/Providers/` | [boot-order.md](experiments/boot-order.md) | 実装済み | 検証済み | 未学習 |
+| CONFIG-01 | 設定 | 設定キャッシュの有無 | `ConfigController` | [config-cache.md](experiments/config-cache.md) | 実装済み | 検証済み | 未学習 |
+| DI-01 | コンテナ | 自動解決と多段階の依存 | `app/Lab/Di/` | [dependency-resolution.md](experiments/dependency-resolution.md) | 実装済み | 検証済み | 未学習 |
+| DI-02 | コンテナ | コンストラクタインジェクション | `DiController` | [dependency-resolution.md](experiments/dependency-resolution.md) | 実装済み | 検証済み | 未学習 |
+| DI-03 | コンテナ | メソッドインジェクション | `DiController` | [dependency-resolution.md](experiments/dependency-resolution.md) | 実装済み | 検証済み | 未学習 |
+| DI-04 | コンテナ | InterfaceのBinding | `app/Lab/Contracts/`、`app/Lab/Greeters/` | [dependency-resolution.md](experiments/dependency-resolution.md) | 実装済み | 検証済み | 未学習 |
+| DI-05 | コンテナ | bind / singleton / scoped / instance | `app/Lab/Lifetime/` | [container-lifetime.md](experiments/container-lifetime.md) | 実装済み | 検証済み | 未学習 |
+| DI-06 | コンテナ | 別リクエストとの比較 | `scripts/experiments/container-lifetime.sh` | [container-lifetime.md](experiments/container-lifetime.md) | 実装済み | 検証済み | 未学習 |
+| FACADE-01 | Facade | FacadeとDIの比較 | `app/Lab/Facades/` | [dependency-resolution.md](experiments/dependency-resolution.md) | 実装済み | 検証済み | 未学習 |
+| MW-01 | Middleware | 前処理・後処理・中断 | `app/Lab/Http/Middleware/` | [middleware-order.md](experiments/middleware-order.md) | 実装済み | 検証済み | 未学習 |
+| MW-02 | Middleware | terminateのインスタンス | `OuterMiddleware` | [middleware-order.md](experiments/middleware-order.md) | 実装済み | 検証済み | 未学習 |
+| EX-01 | 例外 | 記録と応答の違い | `ExceptionController` | [exception-handling.md](experiments/exception-handling.md) | 実装済み | 検証済み | 未学習 |
+| EX-02 | 例外 | 例外クラスによる応答 | `app/Lab/Exceptions/` | [exception-handling.md](experiments/exception-handling.md) | 実装済み | 検証済み | 未学習 |
+| LOG-01 | ログ | Request IDと実行段階の記録 | `AssignRequestId`、`app/Logging/` | [middleware.md](middleware.md) | 実装済み | 検証済み | 未学習 |
 
-Phase 1以降の機能は、各Phaseの実装時に追加する。
+Phase 2以降の機能は、各Phaseの実装時に追加する。

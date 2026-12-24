@@ -6,7 +6,7 @@
 | 順 | テーマ | 答えられるようになる問い | 教材 |
 | --- | --- | --- | --- |
 | 0 | 環境 | リクエストはどのプロセスを通るか | [environment.md](environment.md)、[サービス停止の実験](experiments/service-stop.md) |
-| 1 | 実行基盤 | インスタンスは誰が、いつ作るか | Phase 1で作成 |
+| 1 | 実行基盤 | インスタンスは誰が、いつ作るか | [request-lifecycle.md](request-lifecycle.md)、[service-provider.md](service-provider.md)、[service-container.md](service-container.md)、[facade.md](facade.md)、[configuration.md](configuration.md)、[middleware.md](middleware.md)、[exception.md](exception.md) |
 | 2 | HTTP | 検証や変換はどの段階で行われるか | Phase 2で作成 |
 | 3 | データ | 同時に注文されても在庫が合うのはなぜか | Phase 3で作成 |
 | 4 | 認証・認可 | Cookieとトークンは何が違うか | Phase 4で作成 |
@@ -20,3 +20,10 @@
 1. `make setup` で環境を作り、`make ps` で7つのコンテナを確認する
 2. `make logs` を開いたまま、別の端末から `curl http://localhost:8080/api/health` を実行し、nginxとappのログを見比べる
 3. [サービス停止の実験](experiments/service-stop.md)を、結果を予測してから実行する
+
+## 実行基盤の進め方
+
+1. [起動順序](experiments/boot-order.md): 全体の流れをつかむ
+2. [依存の解決](experiments/dependency-resolution.md): 誰が生成するかを確かめる
+3. [インスタンスの生存期間](experiments/container-lifetime.md): いつまで残るかを確かめる
+4. [設定キャッシュ](experiments/config-cache.md)、[Middleware](experiments/middleware-order.md)、[例外](experiments/exception-handling.md)

@@ -1,0 +1,17 @@
+### 前処理と後処理の順序
+GET http://localhost:8080/api/lab/middleware
+
+### 内側のMiddlewareで中断(403)
+GET http://localhost:8080/api/lab/middleware?stop=1
+
+### 捕捉されない例外(500、ログに残る)
+GET http://localhost:8080/api/lab/exception?type=unhandled
+
+### HTTP例外(404、ログに残らない)
+GET http://localhost:8080/api/lab/exception?type=http
+
+### 例外クラスが応答を決める(409)
+GET http://localhost:8080/api/lab/exception?type=self-rendering
+
+### 記録だけして継続(200、ログに残る)
+GET http://localhost:8080/api/lab/exception?type=reported

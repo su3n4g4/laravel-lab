@@ -66,6 +66,7 @@ Laravel標準のディレクトリ構成に従い、独自の層は設けない�
 
 | 区分 | 業務機能 | 実験機能 |
 | --- | --- | --- |
+| 登録 | `AppServiceProvider` | `LabServiceProvider`(対象環境でだけ登録) |
 | ルート | `routes/api.php` | `routes/lab.php`(`/api/lab/*`) |
 | Controller | `app/Http/Controllers/` | `app/Http/Controllers/Lab/` |
 | その他のクラス | `app/` 配下の標準の場所 | `app/Lab/` |
@@ -91,8 +92,8 @@ Laravel標準のディレクトリ構成に従い、独自の層は設けない�
 
 ## 5. 実行経路の追跡方針
 
-- HTTPの入口でRequest IDを発行し、ログのコンテキストとJobに引き継ぐ
-- 起動処理中のログとリクエスト処理中のログは、区分を示す項目で見分ける
+- HTTPの入口(`AssignRequestId`)でRequest IDを発行し、Laravelの `Context` に入れる。ログに自動で付き、Jobにも引き継がれる(JobはPhase 6で検証)
+- ログには `phase`(boot / http / console)、`process_id`、`memory_usage` を付け、起動処理中とリクエスト処理中を見分ける
 - 実際に実行した箇所からだけログを出す
 - パスワード、トークン、Cookie、セッションIDはログに出さない
 

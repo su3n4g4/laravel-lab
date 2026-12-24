@@ -21,6 +21,15 @@ check '未定義のAPIが404' status_is 404 /api/undefined
 check '.env が公開されていない' status_is 404 /.env
 check 'Mailpitの画面' curl -fsS -m 10 http://127.0.0.1:8025/readyz
 
+echo '== 実験機能の限定 (php artisan route:list)'
+routes() { docker compose exec -T -e APP_ENV="$1" app php artisan route:list --json 2>/dev/null | tr -d '\\'; }
+local_routes=$(routes local)
+production_routes=$(routes production)
+check 'localでは実験ルートがある' grep -q '"api/lab/config"' <<<"$local_routes"
+# 一覧の取得自体に失敗した場合を合格にしないよう、業務ルートがあることも確かめる。
+check 'productionでも業務ルートはある' grep -q '"api/health"' <<<"$production_routes"
+check 'productionでは実験ルートがない' bash -c '! grep -q "api/lab" <<<"$1"' _ "$production_routes"
+
 echo '== 公開範囲 (docker compose ps)'
 publishers=$(docker compose ps --format '{{range .Publishers}}{{if .PublishedPort}}{{println .URL}}{{end}}{{end}}' | grep -v '^$' | sort -u)
 check '公開アドレスが127.0.0.1だけ' test "$publishers" = 127.0.0.1

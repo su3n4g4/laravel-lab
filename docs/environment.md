@@ -114,6 +114,7 @@ Laravelの標準Migrationが作る `sessions`・`cache`・`jobs` テーブルは
 ## 9. アプリケーション側の実装
 
 - `routes/api.php`: ルート定義
+- `app/Logging/ExecutionPhaseProcessor.php`: ログに実行段階を付ける
 - `app/Http/Controllers/HealthController.php`: 接続確認。例外の詳細はログにだけ出す
 - `config/database.php`: Redisの5つの接続
 

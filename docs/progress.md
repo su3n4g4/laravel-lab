@@ -4,11 +4,11 @@
 
 ## 次回の再開地点
 
-**Phase 0が完了し、Phase 1の着手前。** ユーザーの指示は「Phase 0を開始」だったため、ここで区切った。
+**Phase 1が完了し、Phase 2の着手前。** ユーザーの指示は「Phase 1を開始」だったため、ここで区切った。
 
 1. `make up` と `make verify` で環境が正常か確認する
-2. [phases/phase-1.md](phases/phase-1.md) と [implementation-plan.md](implementation-plan.md) のPhase 1を読む
-3. `vendor/laravel/framework`(13.49.0)で、`public/index.php` からの起動順序を調べる
+2. [phases/phase-2.md](phases/phase-2.md) と [implementation-plan.md](implementation-plan.md) のPhase 2を読む
+3. productsテーブルを、[phases/phase-3.md](phases/phase-3.md) の定義どおりに作るところから始める
 
 ## Phaseの状況
 
@@ -16,7 +16,7 @@
 | --- | --- |
 | 実装前: 要求の分割とハーネス文書 | 完了 |
 | Phase 0 開発環境・検証基盤 | 完了(2026-12-24) |
-| Phase 1 Laravelの実行基盤 | 未着手 |
+| Phase 1 Laravelの実行基盤 | 完了(2026-12-24) |
 | Phase 2 HTTPリクエスト処理 | 未着手 |
 | Phase 3 データ永続化・トランザクション | 未着手 |
 | Phase 4 認証・認可 | 未着手 |
@@ -31,7 +31,7 @@
 
 ## 未完了項目
 
-- Phase 1〜8のすべて
+- Phase 2〜8のすべて
 - `requests/`、`scripts/experiments/`、学習用ドキュメントの残り(各Phaseで作成する)
 
 ## 発生した問題
@@ -43,3 +43,4 @@
 | 2026-12-24 | phase-0.mdのサービス表に区切り行がなく、Markdownの表として表示されない。原文のまま残した | 対応不要 |
 | 2026-12-24 | `composer:2` イメージでDNSエラーになり、パッケージを取得できない | 解決。PHPイメージにComposerを取り込んだ(environment.md 12章) |
 | 2026-12-24 | app停止時、nginxが古いIPへの接続を待ち続けた | 解決。接続の待ち時間を2秒にした |
+| 2026-12-24 | `forgetScopedInstances()` がLaravelの `Context` も破棄し、以後のログから `request_id` が消える | 仕様。`/api/lab/lifetime` だけで起きる。Phase 6でWorkerでの引き継ぎを確認する |

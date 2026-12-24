@@ -41,12 +41,12 @@ Phaseをまたぐ判断は [architecture.md](architecture.md) の6章にある�
 - **実装対象:** `/api/lab/*` の7エンドポイント、実験用クラス、Service Provider、Request IDとログの基盤
 - **前提条件:** Phase 0の完了
 - **作業項目:**
-  - [ ] インストール済みのLaravel本体を読み、`public/index.php` からの起動順序を記録する
-  - [ ] 実験ルートをlocal/testing環境だけで登録する
-  - [ ] 生成時にUUIDを付ける実験クラスで、bind / singleton / scopedを比較する
-  - [ ] 自動解決、Interface Binding、各インジェクション、多段階の依存、Facadeの実験を作る
-  - [ ] Middlewareの前処理・後処理と、例外処理の実験を作る
-  - [ ] config cacheの有無を比較し、終了後に元へ戻す
+  - [x] インストール済みのLaravel本体を読み、`public/index.php` からの起動順序を記録する
+  - [x] 実験ルートをlocal/testing環境だけで登録する
+  - [x] 生成時にUUIDを付ける実験クラスで、bind / singleton / scopedを比較する
+  - [x] 自動解決、Interface Binding、各インジェクション、多段階の依存、Facadeの実験を作る
+  - [x] Middlewareの前処理・後処理と、例外処理の実験を作る
+  - [x] config cacheの有無を比較し、終了後に元へ戻す
 - **検証方法:** 同一リクエスト内と別リクエスト間のUUID比較、production相当の環境で実験ルートが404になること
 - **完了条件:** 要求の比較項目すべてに実行結果があり、起動処理の参照箇所がパス・クラス・メソッド名で記録されている
 

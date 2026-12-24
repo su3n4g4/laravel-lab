@@ -1,0 +1,14 @@
+### 設定の値と、Service Providerの実行順序
+GET http://localhost:8080/api/lab/config
+
+### 自動解決、コンストラクタ・メソッドインジェクション
+GET http://localhost:8080/api/lab/di
+
+### Interfaceと実装の対応付け
+GET http://localhost:8080/api/lab/binding
+
+### 登録方法ごとのインスタンスの共有範囲(複数回送って比べる)
+GET http://localhost:8080/api/lab/lifetime
+
+### FacadeとDIの比較
+GET http://localhost:8080/api/lab/facade

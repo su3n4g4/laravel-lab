@@ -13,7 +13,34 @@
 | 対象 | 自動テスト | 結合確認 |
 | --- | --- | --- |
 | Phase 0 | 成功(3件) | 成功 |
-| Phase 1〜8 | 未検証 | 未検証 |
+| Phase 1 | 成功(20件。Phase 0の分を含む) | 成功 |
+| Phase 2〜8 | 未検証 | 未検証 |
+
+## Phase 1(2026-12-24)
+
+### 自動テスト
+
+`make test`: 20件成功、66アサーション(Phase 0の3件を含む)。
+
+### 結合確認(実際のコンテナ)
+
+`make verify`: すべて成功。
+
+| 対象 | 手順 | 結果 |
+| --- | --- | --- |
+| 実験API | 7エンドポイントをcurlで実行 | 期待どおりの応答。例外は種類ごとに500 / 404 / 409 / 200 |
+| 起動順序 | `scripts/experiments/boot-order.php` | 6つのBootstrapperが順に完了。Provider数は4 → 24 → 26 |
+| 別リクエストとの比較 | `scripts/experiments/container-lifetime.sh` | 4つのPIDが2回ずつ現れ、Applicationと全インスタンスは毎回別 |
+| 設定キャッシュ | `scripts/experiments/config-cache.sh` | キャッシュ時に `env()` がnull。`config()` はキャッシュの値 |
+| Middleware | 応答とログの比較 | `terminate` は `handle` と別のインスタンス |
+| 起動処理中のログ | `LAB_LOG_BOOT=true` で `artisan about` | `phase` が `boot` になった |
+| 本番設定での限定 | `APP_ENV=production` で設定をキャッシュし、curlで確認 | 実験APIは404、`/api/health` は200。確認後に元へ戻した |
+
+### 未検証
+
+- singletonとscopedのWorkerでの違い(Phase 8)
+- Request IDのJobへの引き継ぎ(Phase 6)
+- `requests/*.http` のHTTPクライアントからの実行
 
 ## Phase 0(2026-12-24)
 
